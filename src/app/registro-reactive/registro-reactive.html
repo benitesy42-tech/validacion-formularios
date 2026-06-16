@@ -1,0 +1,93 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2 class="h4 mb-4 text-info">Registro - Reactive</h2>
+
+  <!-- Campo Nombre -->
+  <div class="mb-3">
+    <label for="nombre" class="form-label">Nombre</label>
+    <input
+      type="text"
+      id="nombre"
+      formControlName="nombre"
+      placeholder="Mínimo 5 caracteres"
+      class="form-control"
+      [class.is-invalid]="form.get('nombre')?.invalid && form.get('nombre')?.touched"
+    />
+    <div *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched" class="invalid-feedback d-block">
+      <span *ngIf="form.get('nombre')?.errors?.['required']">El nombre es requerido.</span>
+      <span *ngIf="form.get('nombre')?.errors?.['minlength']">Nombre inválido (mínimo 5 caracteres).</span>
+    </div>
+  </div>
+
+  <!-- Campo Correo -->
+  <div class="mb-3">
+    <label for="correo" class="form-label">Correo</label>
+    <input
+      type="email"
+      id="correo"
+      formControlName="correo"
+      placeholder="ejemplo@correo.com"
+      class="form-control"
+      [class.is-invalid]="form.get('correo')?.invalid && form.get('correo')?.touched"
+    />
+    <div *ngIf="form.get('correo')?.invalid && form.get('correo')?.touched" class="invalid-feedback d-block">
+      <span *ngIf="form.get('correo')?.errors?.['required']">El correo es requerido.</span>
+      <span *ngIf="form.get('correo')?.errors?.['email']">Correo inválido.</span>
+    </div>
+  </div>
+
+  <!-- Campo Contraseña -->
+  <div class="mb-3">
+    <label for="password" class="form-label">Contraseña</label>
+    <input
+      type="password"
+      id="password"
+      formControlName="password"
+      placeholder="Mínimo 8 caracteres"
+      class="form-control"
+      [class.is-invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+    />
+    <div *ngIf="form.get('password')?.invalid && form.get('password')?.touched" class="invalid-feedback d-block">
+      <span *ngIf="form.get('password')?.errors?.['required']">La contraseña es requerida.</span>
+      <span *ngIf="form.get('password')?.errors?.['minlength']">La contraseña debe tener al menos 8 caracteres.</span>
+      <span *ngIf="form.get('password')?.errors?.['weakPassword']">
+        Contraseña débil (debe incluir mayúsculas, minúsculas, números y símbolos).
+      </span>
+    </div>
+  </div>
+
+  <!-- Campo Confirmar Contraseña -->
+  <div class="mb-3">
+    <label for="confirmPassword" class="form-label">Confirmar Contraseña</label>
+    <input
+      type="password"
+      id="confirmPassword"
+      formControlName="confirmPassword"
+      placeholder="Repite tu contraseña"
+      class="form-control"
+      [class.is-invalid]="form.get('confirmPassword')?.invalid && form.get('confirmPassword')?.touched"
+    />
+    <div *ngIf="form.get('confirmPassword')?.invalid && form.get('confirmPassword')?.touched" class="invalid-feedback d-block">
+      <span *ngIf="form.get('confirmPassword')?.errors?.['required']">Confirma tu contraseña.</span>
+    </div>
+    
+    <div *ngIf="form.errors?.['passwordsMismatch'] && submitted" class="alert alert-danger py-2 px-3 mb-0 mt-2">
+      Las contraseñas no coinciden.
+    </div>
+  </div>
+
+  <!-- Botones -->
+  <div class="d-grid gap-2">
+    <button
+      type="submit"
+      class="btn btn-primary btn-lg"
+      [disabled]="!form.valid"
+    >
+      Enviar
+    </button>
+  </div>
+
+  <!-- Bonus: Ver estado -->
+  <button type="button" class="btn btn-outline-warning btn-sm mt-2 w-100" (click)="verEstadoControles()">
+    Ver Estado
+  </button>
+</form>
